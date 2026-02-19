@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matheus Garrido — Consultoria Esportiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d0d;
+  --surface: #161616;
+  --red: #e8400c;
+  --red2: #ff6b35;
+  --cream: #f0ebe3;
+  --gold: #c9a84c;
+  --text: #f0ebe3;
+  --muted: rgba(240,235,227,0.4);
+  --border: rgba(240,235,227,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease, width 0.2s, height 0.2s;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(232,64,12,0.4);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.35s ease, width 0.25s, height 0.25s, border-color 0.2s;
+  transform: translate(-50%, -50%);
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 56px; height: 56px;
+  border-color: var(--red);
+}
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════
+   NAV
+═══════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(13,13,13,0.95), transparent);
+  backdrop-filter: blur(0px);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: var(--cream);
+}
+.nav-logo span { color: var(--red); }
+
+.nav-cta {
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 0;
+  cursor: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.nav-cta:hover { background: #c73509; transform: translateY(-1px); }
+
+/* ═══════════════════════════════════
+   HERO
+═══════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 40%, rgba(232,64,12,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 70%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #0d0d0d 0%, #111 100%);
+}
+
+/* Diagonal lines pattern */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--cream) 0px,
+    var(--cream) 1px,
+    transparent 0px,
+    transparent 60px
+  );
+}
+
+/* Big number BG */
+.hero-number {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(200px, 30vw, 420px);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240,235,227,0.04);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -10px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--red);
+}
+
+h1.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 12vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+h1.hero-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--red);
+  font-size: 0.85em;
+}
+
+.hero-sub {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 16px 36px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: #c73509; transform: translateY(-2px); }
+
+.btn-secondary {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
+.btn-secondary:hover { color: var(--cream); }
+.btn-secondary::after { content: '↓'; font-size: 18px; }
+
+/* Stats row */
+.hero-stats {
+  position: absolute;
+  right: 40px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  opacity: 0;
+  animation: fadeLeft 0.8s ease 1s forwards;
+}
+.stat {
+  text-align: right;
+  border-right: 2px solid var(--red);
+  padding-right: 16px;
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--cream);
+}
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════
+   SOBRE
+═══════════════════════════════════ */
+.sobre {
+  padding: 120px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sobre::before {
+  content: 'MG';
+  position: absolute;
+  left: -40px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 300px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240,235,227,0.03);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.sobre-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sobre-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--red); }
+
+.sobre h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+}
+.sobre h2 em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--red);
+}
+
+.sobre-text {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.sobre-text strong { color: var(--cream); font-weight: 600; }
+
+/* Credentials */
+.credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+.cred {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--red);
+}
+.cred-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.cred-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cred-text strong { color: var(--cream); display: block; font-size: 14px; margin-bottom: 2px; }
+
+/* Right side visual */
+.sobre-visual {
+  position: relative;
+}
+
+.sobre-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.sobre-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+}
+
+.sobre-quote {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.4;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+.sobre-quote span { color: var(--red); }
+
+.sobre-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin-top: 24px;
+}
+.sobre-num-item {
+  background: var(--surface);
+  padding: 20px;
+}
+.sobre-num-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.sobre-num-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ═══════════════════════════════════
+   SERVIÇOS
+═══════════════════════════════════ */
+.servicos {
+  padding: 100px 40px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--red); }
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+.section-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--red);
+}
+
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.servico-item {
+  background: var(--bg);
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.servico-item:hover { background: #1a1a1a; }
+
+.servico-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 0;
+  background: var(--red);
+  transition: height 0.3s ease;
+}
+.servico-item:hover::before { height: 2px; }
+
+.servico-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: rgba(232,64,12,0.15);
+  line-height: 1;
+  margin-bottom: 20px;
+  transition: color 0.3s;
+}
+.servico-item:hover .servico-num { color: rgba(232,64,12,0.3); }
+
+.servico-icon { font-size: 28px; margin-bottom: 16px; }
+
+.servico-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  color: var(--cream);
+}
+
+.servico-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════
+   PLANO / PREÇO
+═══════════════════════════════════ */
+.plano {
+  padding: 120px 40px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.plano::before {
+  content: 'R$150';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(150px, 25vw, 300px);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240,235,227,0.025);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.plano-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-width: 640px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.plano-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.plano-top {
+  padding: 40px 48px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.plano-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(232,64,12,0.1);
+  border: 1px solid rgba(232,64,12,0.25);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 5px 14px;
+  margin-bottom: 16px;
+}
+
+.plano-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.plano-duration {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.plano-price {
+  text-align: right;
+}
+.plano-price-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--cream);
+  letter-spacing: -2px;
+}
+.plano-price-val sup {
+  font-size: 32px;
+  vertical-align: super;
+  color: var(--red);
+}
+.plano-price-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  margin-top: 4px;
+}
+
+.plano-items {
+  padding: 36px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plano-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.plano-check {
+  width: 22px; height: 22px;
+  background: rgba(232,64,12,0.1);
+  border: 1px solid rgba(232,64,12,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.plano-item strong { color: var(--cream); }
+
+.plano-cta {
+  padding: 0 48px 48px;
+}
+
+.btn-plano {
+  display: block;
+  width: 100%;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 20px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+}
+.btn-plano:hover { background: #c73509; transform: translateY(-2px); }
+
+/* ═══════════════════════════════════
+   COMO FUNCIONA
+═══════════════════════════════════ */
+.como {
+  padding: 100px 40px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.como-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 60px;
+}
+
+.como-step {
+  background: var(--bg);
+  padding: 36px 28px;
+  position: relative;
+}
+
+.como-step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  color: var(--red);
+  opacity: 0.2;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.como-step-icon { font-size: 28px; margin-bottom: 14px; }
+
+.como-step-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.como-step-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Arrow between steps */
+.como-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--red);
+  font-size: 20px;
+  z-index: 2;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════ */
+.cta-final {
+  padding: 120px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(232,64,12,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-final h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(50px, 8vw, 110px);
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+.cta-final h2 em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--red);
+}
+
+.cta-final p {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+}
+
+.cta-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 18px 40px;
+  text-decoration: none;
+  cursor: none;
+  transition: background 0.2s, transform 0.15s;
+  clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+}
+.cta-whatsapp:hover { background: #1ea855; transform: translateY(-2px); }
+.cta-whatsapp-icon { font-size: 22px; }
+
+/* ═══════════════════════════════════
+   FOOTER
+═══════════════════════════════════ */
+footer {
+  padding: 32px 40px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+.footer-logo span { color: var(--red); }
+
+.footer-copy {
+  font-size: 12px;
+  color: rgba(240,235,227,0.2);
+}
+
+/* ═══════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .hero { padding: 0 20px 60px; }
+  .hero-stats { display: none; }
+  .sobre { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+  .servicos { padding: 60px 20px; }
+  .servicos-grid { grid-template-columns: 1fr; }
+  .plano { padding: 60px 20px; }
+  .plano-top { flex-direction: column; gap: 12px; }
+  .plano-top, .plano-items, .plano-cta { padding-left: 24px; padding-right: 24px; }
+  .plano-price { text-align: left; }
+  .como { padding: 60px 20px; }
+  .como-steps { grid-template-columns: 1fr 1fr; }
+  .como-step:not(:last-child)::after { display: none; }
+  .cta-final { padding: 80px 20px; }
+  footer { padding: 24px 20px; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MG<span>.</span></div>
+  <a href="https://wa.me/5531999990000" class="nav-cta">COMEÇAR AGORA</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-number">MG</div>
+
+  <div class="hero-eyebrow">Consultoria Esportiva Individualizada</div>
+
+  <h1 class="hero-title">
+    MENOS<br>
+    <em>achismo,</em><br>
+    MAIS RESULTADO
+  </h1>
+
+  <p class="hero-sub">
+    Treino e alimentação <strong style="color:var(--cream)">100% personalizados</strong> para o seu objetivo,
+    com acompanhamento de quem vive a musculação todos os dias — sem exceção.
+  </p>
+
+  <div class="hero-actions">
+    <a href="https://wa.me/5531999990000" class="btn-primary">QUERO MEU PLANO →</a>
+    <a href="#sobre" class="btn-secondary">Conhecer o método</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Individualizado</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Meses de suporte</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Via WhatsApp</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div>
+    <div class="sobre-label">Quem é Matheus Garrido</div>
+    <h2>NERD DA<br><em>musculação</em><br>DESDE SEMPRE</h2>
+
+    <p class="sobre-text">
+      Sou estudante de <strong>Educação Física</strong> e aluno da 
+      <strong>Confederação Brasileira de Musculação e Fisiculturismo</strong> 
+      no curso para Treinador Esportivo.
+    </p>
+    <p class="sobre-text">
+      Mas mais do que cursos e certificados: musculação é meu estilo de vida. 
+      Todos os dias — sem exceção — estou na academia, lendo sobre treino, 
+      assistindo conteúdo, estudando ciência do exercício. 
+      <strong>É uma obsessão, e isso é exatamente o que você precisa no seu treinador.</strong>
+    </p>
+
+    <div class="credentials">
+      <div class="cred">
+        <div class="cred-icon">🎓</div>
+        <div class="cred-text">
+          <strong>Graduando em Educação Física</strong>
+          Formação acadêmica sólida em fisiologia, biomecânica e nutrição esportiva
+        </div>
+      </div>
+      <div class="cred">
+        <div class="cred-icon">🏆</div>
+        <div class="cred-text">
+          <strong>Curso CBMF — Treinador Esportivo</strong>
+          Confederação Brasileira de Musculação e Fisiculturismo
+        </div>
+      </div>
+      <div class="cred">
+        <div class="cred-icon">📚</div>
+        <div class="cred-text">
+          <strong>Estudo contínuo, todos os dias</strong>
+          Leitura, podcasts, vídeos e prática diária na academia
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sobre-visual reveal">
+    <div class="sobre-card">
+      <div class="sobre-quote">
+        "Não existe atalho. Existe <span>método certo</span>, consistência e um plano feito para você."
+      </div>
+      <div style="font-size:12px; color:var(--muted); letter-spacing:2px; text-transform:uppercase">— Matheus Garrido</div>
+
+      <div class="sobre-numbers">
+        <div class="sobre-num-item">
+          <div class="sobre-num-val">100%</div>
+          <div class="sobre-num-label">Planos individuais</div>
+        </div>
+        <div class="sobre-num-item">
+          <div class="sobre-num-val">2x</div>
+          <div class="sobre-num-label">Feedback por mês</div>
+        </div>
+        <div class="sobre-num-item">
+          <div class="sobre-num-val">7d</div>
+          <div class="sobre-num-label">Suporte semanal</div>
+        </div>
+        <div class="sobre-num-item">
+          <div class="sobre-num-val">∞</div>
+          <div class="sobre-num-label">Dedicação</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">O que está incluído</div>
+      <div class="section-title">TUDO QUE<br>VOCÊ <em>precisa</em></div>
+    </div>
+  </div>
+
+  <div class="servicos-grid">
+    <div class="servico-item reveal">
+      <div class="servico-num">01</div>
+      <div class="servico-icon">🏋️</div>
+      <div class="servico-title">Plano de Treino</div>
+      <div class="servico-desc">Montado do zero para o seu objetivo, nível de condicionamento, disponibilidade de tempo e equipamentos disponíveis. Nada de treino genérico copiado da internet.</div>
+    </div>
+    <div class="servico-item reveal reveal-delay-1">
+      <div class="servico-num">02</div>
+      <div class="servico-icon">🥗</div>
+      <div class="servico-title">Plano Alimentar</div>
+      <div class="servico-desc">Dieta personalizada de acordo com seu objetivo — ganho de massa, emagrecimento ou recomposição. Adaptada à sua rotina e preferências alimentares.</div>
+    </div>
+    <div class="servico-item reveal reveal-delay-2">
+      <div class="servico-num">03</div>
+      <div class="servico-icon">📲</div>
+      <div class="servico-title">Suporte Total</div>
+      <div class="servico-desc">Suporte completo via WhatsApp para tirar dúvidas, corrigir execução, ajustar cargas e te manter no caminho certo ao longo dos 2 meses.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANO -->
+<section class="plano" id="plano">
+  <div class="plano-card reveal">
+    <div class="plano-top">
+      <div>
+        <div class="plano-badge">✦ ÚNICO PLANO</div>
+        <div class="plano-name">CONSULTORIA<br>COMPLETA</div>
+        <div class="plano-duration">Período de 2 meses · Início imediato</div>
+      </div>
+      <div class="plano-price">
+        <div class="plano-price-val"><sup>R$</sup>150</div>
+        <div class="plano-price-label">pelos 2 meses completos</div>
+      </div>
+    </div>
+
+    <div class="plano-items">
+      <div class="plano-item">
+        <div class="plano-check">✓</div>
+        <div><strong>Plano de treinamento 100% individualizado</strong> — montado de acordo com seu objetivo e rotina</div>
+      </div>
+      <div class="plano-item">
+        <div class="plano-check">✓</div>
+        <div><strong>Plano alimentar personalizado</strong> — de acordo com seu objetivo e preferências</div>
+      </div>
+      <div class="plano-item">
+        <div class="plano-check">✓</div>
+        <div><strong>Feedbacks a cada 15 dias</strong> — avaliação do seu progresso e ajustes necessários</div>
+      </div>
+      <div class="plano-item">
+        <div class="plano-check">✓</div>
+        <div><strong>Ajustes no treino e alimentação</strong> — sempre que necessário ao longo dos 2 meses</div>
+      </div>
+      <div class="plano-item">
+        <div class="plano-check">✓</div>
+        <div><strong>Suporte via WhatsApp</strong> — tire dúvidas, envie vídeos de execução, peça orientação</div>
+      </div>
+    </div>
+
+    <div class="plano-cta">
+      <a href="https://wa.me/5531999990000?text=Olá%20Matheus!%20Tenho%20interesse%20na%20consultoria%20esportiva." class="btn-plano">
+        QUERO COMEÇAR — R$ 150
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Processo</div>
+      <div class="section-title">COMO <em>funciona</em></div>
+    </div>
+  </div>
+
+  <div class="como-steps">
+    <div class="como-step reveal">
+      <div class="como-step-num">01</div>
+      <div class="como-step-icon">💬</div>
+      <div class="como-step-title">Você me chama</div>
+      <div class="como-step-desc">Manda uma mensagem no WhatsApp. Conversamos sobre seu objetivo, rotina, histórico e o que você espera alcançar.</div>
+    </div>
+    <div class="como-step reveal reveal-delay-1">
+      <div class="como-step-num">02</div>
+      <div class="como-step-icon">📋</div>
+      <div class="como-step-title">Monto seu plano</div>
+      <div class="como-step-desc">Crio seu treino e dieta do zero, 100% adaptados para você. Entrego em até 48h após a confirmação.</div>
+    </div>
+    <div class="como-step reveal reveal-delay-2">
+      <div class="como-step-num">03</div>
+      <div class="como-step-icon">💪</div>
+      <div class="como-step-title">Você executa</div>
+      <div class="como-step-desc">Segue o plano com suporte total via WhatsApp. Qualquer dúvida ou dificuldade, estou disponível.</div>
+    </div>
+    <div class="como-step reveal reveal-delay-3">
+      <div class="como-step-num">04</div>
+      <div class="como-step-icon">📈</div>
+      <div class="como-step-title">Evolução contínua</div>
+      <div class="como-step-desc">A cada 15 dias avaliamos seu progresso e ajustamos o que for necessário para manter a evolução.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>PRONTO PARA<br><em>evoluir</em> DE VERDADE?</h2>
+  <p>Vagas limitadas para garantir acompanhamento individualizado de qualidade. Me chama agora e vamos começar.</p>
+  <a href="https://wa.me/5531999990000?text=Olá%20Matheus!%20Tenho%20interesse%20na%20consultoria%20esportiva." class="cta-whatsapp">
+    <span class="cta-whatsapp-icon">💬</span>
+    FALAR NO WHATSAPP
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MG<span>.</span> CONSULTORIA ESPORTIVA</div>
+  <div class="footer-copy">© 2026 Matheus Garrido · Belo Horizonte, MG</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
